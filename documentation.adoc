@@ -1,0 +1,39 @@
+= Installation de Talos Linux sur OpenStack avec Terraform
+
+Choisir la plateforme idéale pour exécuter les charges de travail Kubernetes est une décision stratégique importante. Les services Kubernetes gérés offrent un moyen simple et rapide de déployer et de gérer des clusters Kubernetes, mais ils présentent souvent des limites en termes de flexibilité et de contrôle.
+
+Pour ceux qui recherchent davantage d'options de personnalisation ou une intégration plus poussée avec leur infrastructure OpenStack existante, l'installation de Talos Linux sur OpenStack constitue une alternative intéressante.
+
+Dans cet article, nous vous montrerons comment installer Talos Linux sur OpenStack à l'aide de Terraform, posant ainsi les bases d'un cluster Kubernetes sécurisé et léger.
+
+== Pourquoi Talos Linux ?
+
+Talos est une distribution Linux extrêmement légère, conçue spécifiquement pour exécuter Kubernetes. Par conséquent, elle diffère fondamentalement des autres distributions telles qu'Ubuntu, Fedora ou RHEL. Voici quelques-unes des principales différences :
+
+* *Conception minimaliste* : Talos Linux ne nécessite que 12 binaires ! Il n'y a ni shell, ni interpréteur pour les langages de programmation comme Python, ni même de gestionnaire de paquets.
+* *Modèle de communication* : la communication, l'installation et la configuration de Talos s'effectuent exclusivement via l'API — plus de vulnérabilités SSH !
+* *Système de fichiers* : Talos Linux s'appuie sur un système de fichiers racine immuable, sur lequel seuls les fichiers individuels peuvent être modifiés (par exemple `/etc/host`).
+* *Focus sur Kubernetes* : Talos Linux a été spécialement conçu pour Kubernetes. La création, le dépannage et la mise à niveau des clusters Kubernetes peuvent être effectués en toute sécurité, directement via l'API Talos.
+
+Maintenant que nous vous avons donné un bref aperçu de ses avantages, commençons à installer Talos Linux sur OpenStack !
+
+== Notre plan d'installation
+
+Comme mentionné au début, nous utiliserons Terraform pour installer Talos Linux sur OpenStack.
+
+L'infrastructure en tant que code (IaC) offre plusieurs avantages par rapport à l'installation manuelle, notamment :
+
+* *Reproductibilité*
+* *Rapidité*
+* *Sécurité*
+
+Les erreurs courantes liées à l'utilisation manuelle (par exemple, les fautes de frappe) peuvent être éliminées d'emblée.
+
+Nous allons diviser le processus d'installation en trois étapes :
+
+. *Initialisation du projet Terraform* : Avant de pouvoir travailler avec Terraform sur OpenStack, nous devons le configurer en conséquence.
+. *Préparation du projet OpenStack* : Nous avons besoin d'un réseau, de règles de pare-feu et d'une image Talos Linux à partir de laquelle nous pouvons démarrer.
+. *Configuration des machines virtuelles Talos Linux* : Pour cet article, nous allons créer un cluster composé d'un nœud de plan de contrôle et de deux nœuds de travail.
+. *Création d'un cluster Kubernetes* : Après avoir installé avec succès Talos Linux sur OpenStack, nous verrons avec quelle rapidité et quelle facilité nous pouvons configurer un cluster Kubernetes sur celui-ci.
+
+Alors commençons tout de suite !
